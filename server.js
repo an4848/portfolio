@@ -1,3 +1,6 @@
+const visitsRouter = require('./routes/visits');
+app.use(express.json());
+app.use('/api/visits', visitsRouter);
 require("node:dns/promises").setServers(["8.8.8.8", "1.1.1.1"]);
 require('dotenv').config();
 const express = require('express');
