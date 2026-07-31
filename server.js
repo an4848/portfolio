@@ -1,6 +1,3 @@
-const visitsRouter = require('./routes/visits');
-app.use(express.json());
-app.use('/api/visits', visitsRouter);
 require("node:dns/promises").setServers(["8.8.8.8", "1.1.1.1"]);
 require('dotenv').config();
 const express = require('express');
@@ -10,6 +7,7 @@ const path = require('path');
 
 const projectRoutes = require('./routes/projects');
 const messageRoutes = require('./routes/messages');
+const visitsRouter = require('./routes/visits');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,6 +20,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // API routes
 app.use('/api/projects', projectRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/visits', visitsRouter);
 
 // Simple health check (useful for Render/monitoring)
 app.get('/api/health', (req, res) => {
